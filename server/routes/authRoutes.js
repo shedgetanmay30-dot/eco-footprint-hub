@@ -5,13 +5,29 @@ const router = express.Router();
 
 const {
   registerUser,
-  loginUser
+  loginUser,
 } = require("../controllers/authController");
 
-// Register new user
-router.post("/register", registerUser);
+// ==========================================
+// AUTHENTICATION ROUTES
+// ==========================================
 
-// Login existing user
-router.post("/login", loginUser);
+// Register a new user
+router.post("/register", (req, res, next) => {
+  registerUser(req, res, next);
+});
+
+// Login an existing user
+router.post("/login", (req, res, next) => {
+  loginUser(req, res, next);
+});
+
+// Handle unsupported authentication methods
+router.all("/", (req, res) => {
+  return res.status(405).json({
+    success: false,
+    message: "Method not allowed.",
+  });
+});
 
 module.exports = router;
